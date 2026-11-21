@@ -4,7 +4,7 @@
 #
 # Runs as a root LaunchDaemon but points user-level tools at the target user's
 # home. The launchd job is scheduled for Friday night by setup-nightly-clean.
-# Use --dry-run to preview Mole and list the remaining maintenance steps.
+# Use --plan for a read-only overview, or --dry-run for a detailed Mole preview.
 
 set -euo pipefail
 
@@ -27,16 +27,36 @@ LOG_FILE="${LOG_DIR}/weekly-clean-$(date +%Y%m%d-%H%M%S).log"
 STARTED_AT="$(date +%s)"
 INITIAL_AVAILABLE_KB="$(df -k / | awk 'NR == 2 { print $4 }')"
 
-if [[ "${1:-}" == "--dry-run" ]]; then
-  DRY_RUN=1
-elif [[ $# -gt 0 ]]; then
-  printf 'Usage: %s [--dry-run]\n' "$0" >&2
-  exit 2
-fi
-
 if [[ "$(uname -s)" != "Darwin" ]]; then
   printf '%s\n' "error This script is for macOS only." >&2
   exit 1
+fi
+
+usage() { printf 'Usage: %s [--plan] [--dry-run] [--once]\n' "$0"; }
+PLAN=0
+for arg in "$@"; do
+  case "${arg}" in
+    --plan) PLAN=1 ;;
+    --dry-run) DRY_RUN=1 ;;
+    --once) REBOOT_AFTER_CLEAN=0 ;;
+    -h|--help) usage; exit 0 ;;
+    *) usage >&2; exit 2 ;;
+  esac
+done
+
+if [[ ${PLAN} -eq 1 ]]; then
+  printf 'Weekly cleanup for %s\n' "${TARGET_USER}"
+  if /bin/launchctl print system/com.jdsimcoe.nightly-clean >/dev/null 2>&1; then
+    printf 'LaunchDaemon: loaded\n'
+  else
+    printf 'LaunchDaemon: not loaded (run ad hoc with the clean alias)\n'
+  fi
+  printf '%s\n' 'Live run: Mole clean/optimize, package caches and unused Homebrew dependencies,' \
+    'Xcode build data, archives and device support older than 90 days, old reports,' \
+    'periodic maintenance, local Time Machine snapshots, and log rotation.'
+  printf '\nDetailed dry run: sudo %q --dry-run\n' "$0"
+  printf 'One-time cleanup (no restart): sudo %q --once\n' "$0"
+  exit 0
 fi
 
 if [[ "$(id -u)" -ne 0 ]]; then

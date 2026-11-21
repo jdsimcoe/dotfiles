@@ -365,11 +365,15 @@ and Xcode caches, removes old diagnostics and local APFS snapshots, and rotates
 its logs. It restarts afterward only when the console has been idle for at
 least 30 minutes. It does not install macOS updates.
 
-Preview the unattended job without deleting anything or restarting:
+To run the same job ad hoc, use the `clean` alias (`sudo script/nightly-clean --once`). No LaunchDaemon or wake schedule is needed, and it never restarts the Mac:
 
 ```bash
-sudo /usr/local/bin/nightly-clean --dry-run
+clean --plan      # show scope and whether the weekly job is loaded
+clean --dry-run   # preview Mole and list the other cleanup steps
+clean             # live cleanup
 ```
+
+The live run deletes local Time Machine snapshots and Xcode archives older than 90 days. Review the dry run first.
 
 Logs are stored in `/Library/Logs/com.jdsimcoe.nightly-clean/` for 60 days.
 
