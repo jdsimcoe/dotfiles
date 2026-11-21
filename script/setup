@@ -212,11 +212,11 @@ else
   log "warn  skip cliamp setup (needs Python 3.11+; run brew.sh, then ./script/setup-cliamp)"
 fi
 
-# Opal Tadpole image profile (.config/tadpole/uvcc.json), re-applied by a LaunchAgent.
+# Logitech BRIO webcam image profile (.config/camera/uvcc.json), re-applied by a LaunchAgent.
 if command -v uvcc >/dev/null 2>&1; then
-  zsh "$REPO_ROOT/script/tadpole" install
+  zsh "$REPO_ROOT/script/camera" install
 else
-  log "skip  tadpole LaunchAgent (uvcc not installed; run brew.sh, then script/tadpole install)"
+  log "skip  camera LaunchAgent (uvcc not installed; run brew.sh, then script/camera install)"
 fi
 
 if [[ $RUN_MACOS -eq 1 ]]; then

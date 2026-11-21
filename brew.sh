@@ -117,7 +117,7 @@ else
   npm install --global vercel
 fi
 
-# uvcc drives the Opal Tadpole's UVC image controls (see script/tadpole).
+# uvcc drives the Logitech BRIO's UVC image controls (see script/camera).
 if command -v uvcc >/dev/null 2>&1; then
   echo "  skip uvcc (already on PATH)"
 else
