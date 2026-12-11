@@ -1,6 +1,5 @@
 setopt AUTO_CD
 
-alias amp="$HOME/Developer/dotfiles/script/amp"
 alias lg="lazygit"
 alias ls="ls -Glaph"
 alias ll="ls -Glaph -l"
@@ -469,17 +468,6 @@ export PATH="$HOME/.actual/bin:$PATH"
 # User-local tools
 export PATH="$HOME/.local/bin:$PATH"
 
-# >>> juliaup initialize >>>
-
-# !! Contents within this block are managed by juliaup !!
-
-path=('/Users/jdsimcoe/.juliaup/bin' $path)
-export PATH
-# Tab completion for juliaup and julia channel selection
-[ -f "/Users/jdsimcoe/.julia/juliaup/completions/zsh.zsh" ] && source "/Users/jdsimcoe/.julia/juliaup/completions/zsh.zsh"
-
-# <<< juliaup initialize <<<
-
 # >>> grok installer >>>
 export PATH="$HOME/.grok/bin:$PATH"
 fpath=(~/.grok/completions/zsh $fpath)
@@ -495,3 +483,6 @@ eval "$(/opt/homebrew/bin/brew shellenv)"
 export AI_GATEWAY_API_KEY="$_VERCEL_DESKTOP_KEY"
 export VERCEL_AI_GATEWAY_API_KEY="$_VERCEL_DESKTOP_KEY"
 # <<< vercel ai-gateway <<<
+
+# opencode
+export PATH="$HOME/.opencode/bin:$PATH"
