@@ -124,6 +124,7 @@
       "KC_TRNS",
       "KC_TRNS",
       "KC_TRNS",
+      "KC_MPLY",
       "KC_TRNS",
       "KC_TRNS",
       "KC_TRNS",
@@ -138,6 +139,7 @@
       "KC_TRNS",
       "KC_TRNS",
       "KC_TRNS",
+      "KC_VOLU",
       "KC_TRNS",
       "KC_TRNS",
       "KC_TRNS",
@@ -151,11 +153,9 @@
       "KC_TRNS",
       "KC_TRNS",
       "KC_TRNS",
-      "KC_TRNS",
-      "KC_TRNS",
-      "KC_TRNS",
-      "KC_TRNS",
-      "KC_TRNS"
+      "KC_MPRV",
+      "KC_VOLD",
+      "KC_MNXT"
     ],
     [
       "KC_TRNS",
