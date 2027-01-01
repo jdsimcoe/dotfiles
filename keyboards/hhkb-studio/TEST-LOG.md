@@ -27,7 +27,7 @@
 - DIP before first DMK boot: DIP 1 Down, DIP 5 Up, DIP 6 Down
 - USB checks: typing, stick, buttons, and pads all work (2026-12-31); macOS Keyboard Setup Assistant identified DMK device as ANSI
 - Power saving, wake on key press, sleep timeout: defaults verified in DIA, power saving on, wake on key press on, sleep 30 min
-- Paired to Mac: paired 2026-12-31, typing over Bluetooth; initial DIA pairing attempt flashed red but did not appear in macOS or iPhone lists, then pairing succeeded after retry/power-cycle sequence (Profile 1; exact step that made it appear to confirm)
+- Paired to Mac: paired 2026-12-31, typing, stick, buttons, pads, and Delete all work over Bluetooth; initial DIA pairing attempt flashed red but did not appear in macOS or iPhone lists, then pairing succeeded after retry/power-cycle sequence (Profile 1; exact step that made it appear to confirm)
 
 ## Reconnect events
 
