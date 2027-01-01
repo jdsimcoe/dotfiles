@@ -27,7 +27,7 @@
 - DIP before first DMK boot: DIP 1 Down, DIP 5 Up, DIP 6 Down
 - USB checks: typing, stick, buttons, and gesture-pad scrolling all work (2026-12-31); gesture-pad direction keys as remappable synthetic keys not yet verified; macOS Keyboard Setup Assistant identified DMK device as ANSI
 - Power saving, wake on key press, sleep timeout: defaults verified in DIA, power saving on, wake on key press on, sleep 30 min
-- Paired to Mac: paired 2026-12-31, typing, stick, buttons, and pads work over Bluetooth; Delete key reported not deleting on 2026-12-31 evening, remap to Backspace pending verification; initial DIA pairing attempt flashed red but did not appear in macOS or iPhone lists, then pairing succeeded after retry/power-cycle sequence (Profile 1; exact step that made it appear to confirm)
+- Paired to Mac: paired 2026-12-31, typing, stick, buttons, and pads work over Bluetooth; Delete key did not delete on 2026-12-31 evening (DMK default forward Delete, DIP 5 ignored); Jonathan remapped it to Backspace in DIA and confirmed working 2027-01-01; initial DIA pairing attempt flashed red but did not appear in macOS or iPhone lists, then pairing succeeded after retry/power-cycle sequence (Profile 1; exact step that made it appear to confirm)
 
 ## Pending setup
 
