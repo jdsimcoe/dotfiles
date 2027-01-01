@@ -42,6 +42,7 @@ keyboard power-cycle counts as a failure; note it, then recover.
 
 | Date/time | Scenario | Result | Time to first keystroke | Intervention needed |
 | --- | --- | --- | --- | --- |
+| 2027-01-01 afternoon | reconnect/sync | brief red flash, then instantly connected and working | instant | none |
 | 2027-01-01 | stepped up to login (Mac wake/return) | instantly awake, connection feels way faster than stock; no blue reconnect flashing as on stock, Jonathan feels DMK may bypass the whole failed-connection path; Jonathan concerned it may not be sleeping properly | instant | none |
 | | overnight sleep | | | |
 | | idle over 30 min on battery | | | |
