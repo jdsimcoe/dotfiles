@@ -133,3 +133,12 @@ goes back to stock.
 - DMK releases: https://github.com/aroum/dmk/releases
 - Larandar reverse engineering: https://github.com/Larandar/hhkb-studio-re
 - PFU downloads: https://happyhackingkb.com/download/
+
+## Upstream watch
+
+`.github/workflows/hhkb-studio-dmk-watch.yml` checks `aroum/dmk` every
+Monday for a release newer than the pinned 2026.12.30 and opens one
+dotfiles issue per new release. It never updates firmware or hashes by
+itself; adopting a release is a deliberate step (read notes, update the
+fetch script and `SHA256SUMS`, back up again, then flash), and changing
+firmware mid-trial gets noted in `TEST-LOG.md`.
