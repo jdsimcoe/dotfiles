@@ -18,12 +18,12 @@
 - `pfu-full-flash-with-prober.bin` SHA-256: 3a4d5de7f96008cf8343cf42b27fe012d1bec11ef6a80d2331cf5a152a7b08e5
 - `stock-b0.09-20261231-162143.main.bin` SHA-256: 259682109c74082330d957ffc28f2d5f213a824bd83a23a0a1554cd32e5c7fea
 - Second copy location:
-- Stock round-trip verified (USB typing / Bluetooth / stick / pads):
+- Stock round-trip verified: flasher restored B0.09 and detected stock firmware after backup
 
 ## Flash (Phase 2)
 
-- Date:
-- DMK version and image:
+- Date: 2026-12-31 16:24 PST
+- DMK version and image: 2026.12.30 regular ANSI, dmk-hhkb-studio-ansi.main.bin, 55806 bytes, CRC 0xd1b0b937, flash complete
 - DIP before first DMK boot: DIP 1 Down, DIP 5 Up, DIP 6 Down
 - USB checks (typing / Fn / stick / buttons / pads / DIA):
 - Power saving, wake on key press, sleep timeout:
