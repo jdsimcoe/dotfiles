@@ -68,12 +68,15 @@ plugged in. Do not touch keys or unplug during any transfer.
 
 ## Phase 2: flash DMK
 
-1. Set DIP 1 OFF (ON enables DMK Paranoid Mode, which hides the
-   VIA/raw-HID/boot interfaces), DIP 5 OFF, and DIP 6 OFF (DIP 6 ON at
-   startup enters the PFU bootloader; DIP 5+6 erases DMK settings and
-   enters the bootloader). Stock DIP meanings do not carry over; normal
-   DIP behavior is still pending in DMK. Reboot/replug after changing
-   DIPs; they are sampled at cold boot.
+1. Set DIP 1 Down/OFF (Up/ON enables DMK Paranoid Mode, which hides
+   the VIA/raw-HID/boot interfaces) and DIP 6 Down/OFF (DIP 6 Up/ON at
+   startup enters the PFU bootloader; DIP 5+6 Up erases DMK settings
+   and enters the bootloader). DIP 5 alone has no documented DMK
+   effect, so it can stay Up for the stock macOS Delete/Backspace
+   preference; set that behavior in the DMK keymap instead, since
+   stock DIP meanings do not carry over and normal DIP behavior is
+   still pending in DMK. Reboot/replug after changing DIPs; they are
+   sampled at cold boot.
 2. Flash tab: select `firmware/dmk-hhkb-studio-ansi.main.bin` and
    flash. From stock, the app enters the bootloader automatically.
 3. First boot checks over USB: typing, Fn layer, pointing stick and
