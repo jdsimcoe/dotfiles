@@ -1,0 +1,2 @@
+# PFU proprietary firmware container; fetch-firmware.sh downloads and verifies it.
+firmware/PD-ID100_B009_US.bin
