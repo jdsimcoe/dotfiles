@@ -2,21 +2,21 @@
 
 ## Board
 
-- Board (color / spare or daily):
+- Board (color / spare or daily): white, secondary board
 - Model / revision:
-- Stock firmware before trial:
-- DIP positions before trial (photo taken?):
+- Stock firmware before trial: B0.09
+- DIP positions before trial: DIP 1 Down, DIP 5 Up (macOS Delete/Backspace preference), DIP 6 Down
 - Batteries (fresh? date):
 - Stock keymap export saved to:
-- Mac and macOS version:
+- Mac and macOS version: macOS 27.4 arm64 (per flasher log)
 - Bluetooth profile slot used:
 
 ## Backup (Phase 1)
 
-- Date:
-- `pfu-bootloader.bin` SHA-256:
-- `pfu-full-flash-with-prober.bin` SHA-256:
-- `stock-B0.09-<timestamp>.main.bin` SHA-256:
+- Date: 2026-12-31 16:21 PST
+- `pfu-bootloader.bin` SHA-256: 37de3e1b5f23e831c79e8dd854fe14d420c77ffd7c3d074861e9cd808d017196
+- `pfu-full-flash-with-prober.bin` SHA-256: 3a4d5de7f96008cf8343cf42b27fe012d1bec11ef6a80d2331cf5a152a7b08e5
+- `stock-b0.09-20261231-162143.main.bin` SHA-256: 259682109c74082330d957ffc28f2d5f213a824bd83a23a0a1554cd32e5c7fea
 - Second copy location:
 - Stock round-trip verified (USB typing / Bluetooth / stick / pads):
 
@@ -24,7 +24,7 @@
 
 - Date:
 - DMK version and image:
-- DIP 1 / 5 / 6 all OFF before first DMK boot:
+- DIP before first DMK boot: DIP 1 Down, DIP 5 Up, DIP 6 Down
 - USB checks (typing / Fn / stick / buttons / pads / DIA):
 - Power saving, wake on key press, sleep timeout:
 - Paired to Mac (old pairing forgotten first?):
