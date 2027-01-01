@@ -31,7 +31,7 @@
 
 ## Pending setup
 
-- Assign Bluetooth keycodes (BLE Pair, BT/USB) and other Fn-layer customizations in DIA; Jonathan wants to do Fn key work later (2026-12-31).
+- Assign Bluetooth keycodes (BLE Pair, BT/USB) and other Fn-layer customizations in DIA; Jonathan wants to do Fn key work later (2026-12-31). He previously had custom mouse-button mappings for volume and track changes and wants those restored; exact button-to-action mapping to confirm.
 - Export keymap from DIA Save & Load into the trial folder.
 - Second copy of backup folder outside the worktree.
 
