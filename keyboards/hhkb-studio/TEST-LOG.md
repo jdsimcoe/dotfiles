@@ -52,7 +52,7 @@ keyboard power-cycle counts as a failure; note it, then recover.
 
 | Date | Indicated level | Notes |
 | --- | --- | --- |
-| | | |
+| 2027-01-01 | 100% | baseline, day 1 of DMK trial, macOS Bluetooth settings |
 
 ## Verdict
 
