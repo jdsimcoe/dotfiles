@@ -1,8 +1,2 @@
-# Downloaded firmware and device-specific backups stay local.
-# This repo is public; PFU firmware is proprietary and a full-flash
-# backup can contain board identity/settings. fetch-firmware.sh
-# reproduces the pinned downloads and verifies SHA256SUMS.
-firmware/*
-!firmware/.gitkeep
-backups/*
-!backups/.gitkeep
+# PFU proprietary firmware container; fetch-firmware.sh downloads and verifies it.
+firmware/PD-ID100_B009_US.bin
