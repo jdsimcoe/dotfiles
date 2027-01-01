@@ -153,6 +153,12 @@ for theme in "$REPO_ROOT"/.claude/themes/*.json; do
   link_path "$theme" "$HOME/.claude/themes/$(basename "$theme")"
 done
 
+# fx themes (`fx theme set <name>` resolves ~/.fx/themes/<name>.json).
+# Linked per file, so themes added in fx itself stay out of the repo.
+for theme in "$REPO_ROOT"/.fx/themes/*.json; do
+  link_path "$theme" "$HOME/.fx/themes/$(basename "$theme")"
+done
+
 # Bundled fonts (Pragma, Berkeley Mono, Ranade, …) -> ~/Library/Fonts
 shopt -s nullglob
 for font in "$REPO_ROOT"/fonts/*/*.{ttf,otf}; do

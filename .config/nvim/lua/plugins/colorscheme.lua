@@ -4,12 +4,24 @@ return {
   { "jdsimcoe/atom-nvim", lazy = true },
   { "kepano/flexoki-neovim", name = "flexoki", lazy = true },
 
-  -- vercel (colors/vercel.lua, lua/vercel) follows 'background': Vercel Dark
-  -- or Vercel Light, the Geist terminal themes used in Ghostty and Rex.
+  -- ansi (colors/ansi.lua, lua/ansi.lua) uses the terminal's own 16 colors, so
+  -- it follows whatever theme Ghostty or Rex has. The fixed palettes are still
+  -- available as :colorscheme atelier-cave / vercel, which follow 'background'.
   {
     "LazyVim/LazyVim",
     opts = {
-      colorscheme = "vercel",
+      colorscheme = "ansi",
+    },
+  },
+
+  -- The ansi colorscheme has no fill for menus, so outline them.
+  {
+    "saghen/blink.cmp",
+    opts = {
+      completion = {
+        menu = { border = "rounded" },
+        documentation = { window = { border = "rounded" } },
+      },
     },
   },
 
@@ -19,6 +31,25 @@ return {
   {
     "nvim-lualine/lualine.nvim",
     opts = function(_, opts)
+      -- lualine reads only gui colors from highlight groups; the ansi
+      -- colorscheme has only cterm ones.
+      local utils = require("lualine.utils.utils")
+      local extract = utils.extract_highlight_colors
+      utils.extract_highlight_colors = function(group, scope)
+        if vim.g.colors_name ~= "ansi" then
+          return extract(group, scope)
+        end
+        local hl = vim.api.nvim_get_hl(0, { name = group, link = false })
+        if vim.tbl_isempty(hl) then
+          return extract(group, scope)
+        end
+        local color = vim.tbl_extend("force", hl.cterm or {}, { fg = hl.ctermfg, bg = hl.ctermbg })
+        if scope then
+          return color[scope]
+        end
+        return color
+      end
+
       local markers = {
         n = "▼",
         i = "▲",

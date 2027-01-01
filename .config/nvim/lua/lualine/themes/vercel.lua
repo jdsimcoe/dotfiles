@@ -1,6 +1,11 @@
--- lualine theme for the vercel colorscheme: no background blocks, like the
--- Starship prompt. Everything sits on the editor background.
+-- lualine theme for the ansi, vercel and atelier-cave colorschemes: no background
+-- blocks, like the Starship prompt. Everything sits on the editor background.
+-- Colors come from whichever of them is loaded (lualine reloads this file
+-- on every ColorScheme).
 local c = require("vercel").colors(vim.o.background)
+if vim.g.colors_name == "ansi" then
+  c = setmetatable({ bg = "None", fg = "None" }, { __index = require("ansi").colors })
+end
 
 local section = { fg = c.secondary, bg = c.bg }
 local mode = function(fg)

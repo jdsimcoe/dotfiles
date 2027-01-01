@@ -9,8 +9,9 @@ vim.opt.fillchars:append({ vert = " ", horiz = " ", vertleft = " ", vertright = 
 vim.g.lazyvim_ts_lsp = "tsc"
 
 -- In a terminal, Neovim asks Ghostty / Rex for its background and sets
--- 'background', so the vercel colorscheme follows the terminal theme. Embedded
--- UIs like neorex can't answer that, so follow the macOS appearance there.
+-- 'background', and the ansi colorscheme uses the terminal's own colors. Embedded
+-- UIs like neorex have no terminal palette, so use atelier-cave there and
+-- follow the macOS appearance.
 vim.api.nvim_create_autocmd("UIEnter", {
   once = true,
   callback = function()
@@ -18,6 +19,11 @@ vim.api.nvim_create_autocmd("UIEnter", {
       if ui.stdout_tty then
         return
       end
+    end
+    if #vim.api.nvim_list_uis() > 0 then
+      vim.schedule(function()
+        vim.cmd.colorscheme("atelier-cave")
+      end)
     end
     vim.system({ "defaults", "read", "-g", "AppleInterfaceStyle" }, { text = true }, function(out)
       local background = out.stdout:match("Dark") and "dark" or "light"

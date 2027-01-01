@@ -79,11 +79,22 @@ M.palettes = {
   },
 }
 
---- Named colors for `background` ("dark" or "light").
-function M.colors(background)
-  local p = M.palettes[background] or M.palettes.dark
+-- The palette set of the loaded colorscheme. Other terminal themes (e.g.
+-- lua/atelier_cave.lua) reuse these highlights with their own palette set
+-- through M.load(background, { name = ..., palettes = ... }).
+M.active = M.palettes
+
+--- Named colors for `background` ("dark" or "light"), from `palettes` or the
+--- loaded colorscheme's palette set.
+function M.colors(background, palettes)
+  palettes = palettes or M.active
+  local p = palettes[background] or palettes.dark
   local a = p.ansi
   return {
+    -- outside the 16 ANSI slots; Vercel has no orange or magenta
+    orange = p.orange or a[4],
+    magenta = p.magenta or a[6],
+    syntax = palettes.syntax,
     bg = p.bg,
     fg = p.fg,
     selection = p.selection,
@@ -121,8 +132,10 @@ local function blend(fg, bg, amount)
   return out
 end
 
-local function highlights(c)
-  local tint = function(color, amount)
+--- Highlight groups for the named colors `c`. lua/ansi.lua passes ANSI slots
+--- and its own `c.tint`.
+function M.highlights(c)
+  local tint = c.tint or function(color, amount)
     return blend(color, c.bg, amount or 0.14)
   end
   local diff_add = tint(c.green)
@@ -432,7 +445,12 @@ local function highlights(c)
 end
 
 --- Loads the theme for `background`, or for the current 'background'.
-function M.load(background)
+--- `opts.name` and `opts.palettes` load another palette set with these
+--- highlights; `palettes.syntax(c)` may return highlight overrides.
+function M.load(background, opts)
+  opts = opts or {}
+  local name = opts.name or "vercel"
+  M.active = opts.palettes or M.palettes
   if background then
     vim.o.background = background
   end
@@ -442,9 +460,13 @@ function M.load(background)
     vim.cmd("hi clear")
   end
   vim.o.termguicolors = true
-  vim.g.colors_name = background and ("vercel-" .. background) or "vercel"
+  vim.g.colors_name = background and (name .. "-" .. background) or name
 
-  for group, spec in pairs(highlights(c)) do
+  local groups = M.highlights(c)
+  if c.syntax then
+    groups = vim.tbl_extend("force", groups, c.syntax(c))
+  end
+  for group, spec in pairs(groups) do
     vim.api.nvim_set_hl(0, group, spec)
   end
 

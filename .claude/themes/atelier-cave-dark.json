@@ -1,0 +1,20 @@
+{
+  "name": "atelier-cave-dark",
+  "base": "dark-ansi",
+  "overrides": {
+    "claude": "#aa573c",
+    "clawd_body": "#aa573c",
+    "briefLabelClaude": "#aa573c",
+
+    "autoAccept": "ansi:magenta",
+    "skill": "ansi:magenta",
+    "merged": "ansi:magenta",
+
+    "userMessageBackground": "#26232a",
+    "userMessageBackgroundHover": "#2c2930",
+    "composerSidebarBackground": "#26232a",
+    "bashMessageBackgroundColor": "#26232a",
+    "memoryBackgroundColor": "#26232a",
+    "selectionBg": "#3e2b59"
+  }
+}

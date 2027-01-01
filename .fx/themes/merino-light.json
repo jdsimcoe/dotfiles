@@ -1,0 +1,84 @@
+{
+  "$schema": "https://fx.sh/schemas/theme.json",
+  "name": "Merino Light",
+  "type": "light",
+  "colors": {
+    "link": "#0969da",
+    "inline_code": "#1b7c83",
+    "heading": {
+      "fg": "#1f2328",
+      "bold": true
+    },
+    "quote": "#6e7781",
+    "list_marker": "#6e7781",
+    "rule": "#6e7781",
+    "task_completed": "#116329",
+    "dim": "#57606a",
+    "hint": "#6e7781",
+    "statusline": "#6e7781",
+    "divider": "#6e7781",
+    "tag": {
+      "fg": "#1f2328",
+      "bold": true
+    },
+    "subtitle": {
+      "fg": "#1f2328",
+      "bold": true
+    },
+    "selected_completion": {
+      "fg": "#1f2328",
+      "bold": true
+    },
+    "approval_button_inactive": {
+      "fg": "#1f2328",
+      "bg": "#cee1f8"
+    },
+    "system_notice_label": {
+      "fg": "#1f2328",
+      "bold": true
+    },
+    "system_notice_text": "#57606a",
+    "warning": "#9d5c00",
+    "green": "#116329",
+    "red": "#cf222e",
+    "diff_added": "#116329",
+    "diff_removed": "#cf222e",
+    "diff_added_word": {
+      "fg": "#116329",
+      "bg": "#dbe8df"
+    },
+    "diff_removed_word": {
+      "fg": "#cf222e",
+      "bg": "#f8dee0"
+    },
+    "diff_added_marker": "#116329",
+    "diff_removed_marker": "#cf222e",
+    "permission_auto": "#6e7781",
+    "accent": "#8250df",
+    "user_card_marker": "#8250df",
+    "user_card_accent": "#8250df",
+    "agent_1": "#0969da",
+    "agent_2": "#8250df",
+    "agent_3": "#1b7c83",
+    "agent_4": "#9d5c00",
+    "agent_5": "#116329",
+    "agent_6": "#cf222e",
+    "tool_stdout": "#57606a",
+    "tool_stderr": "#9d5c00"
+  },
+  "syntax": {
+    "keyword": "#8250df",
+    "string": "#116329",
+    "number": "#9d5c00",
+    "constant": "#9d5c00",
+    "comment": {
+      "fg": "#6e7781",
+      "italic": true
+    },
+    "function": "#0969da",
+    "variable": "#cf222e",
+    "operator": "#57606a",
+    "type": "#1b7c83",
+    "punctuation": "#57606a"
+  }
+}

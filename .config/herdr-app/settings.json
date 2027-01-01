@@ -8,7 +8,7 @@
   "minimum_contrast": 1.0,
   "appearance": "dark",
   "theme": {
-    "light": "vercel-light",
-    "dark": "vercel-dark"
+    "light": "atelier-cave-light",
+    "dark": "atelier-cave-dark"
   }
 }

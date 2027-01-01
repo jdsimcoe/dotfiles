@@ -1,0 +1,66 @@
+{
+  "$schema": "https://fx.sh/schemas/theme.json",
+  "name": "Atelier Cave Light",
+  "type": "light",
+  "background": "#efecf4",
+  "colors": {
+    "foreground": "#26232a",
+
+    "link": "#2b45ca",
+    "inline_code": "#1d6363",
+    "heading": { "fg": "#19171c", "bold": true },
+    "quote": "#7e7887",
+    "list_marker": "#7e7887",
+    "rule": "#8b8792",
+    "task_completed": "#1d6363",
+
+    "dim": "#585260",
+    "hint": "#7e7887",
+    "statusline": "#585260",
+    "divider": "#8b8792",
+    "tag": { "fg": "#26232a", "bold": true },
+    "subtitle": { "fg": "#26232a", "bold": true },
+    "selected_completion": { "fg": "#19171c", "bold": true },
+    "approval_button_inactive": { "fg": "#19171c", "bg": "#dbccf1" },
+    "system_notice_label": { "fg": "#26232a", "bold": true },
+    "system_notice_text": "#585260",
+
+    "warning": "#734f2b",
+    "green": "#1d6363",
+    "red": "#93345b",
+
+    "diff_added": "#1d6363",
+    "diff_removed": "#93345b",
+    "diff_added_word": { "fg": "#1d6363", "bg": "#ccdce2" },
+    "diff_removed_word": { "fg": "#93345b", "bg": "#e6cede" },
+    "diff_added_marker": "#2a9292",
+    "diff_removed_marker": "#be4678",
+
+    "permission_auto": "#585260",
+    "accent": "#955ae7",
+    "user_card_marker": "#955ae7",
+    "user_card_accent": "#2b45ca",
+
+    "agent_1": "#2b45ca",
+    "agent_2": "#7224e0",
+    "agent_3": "#2c6a96",
+    "agent_4": "#734f2b",
+    "agent_5": "#1d6363",
+    "agent_6": "#93345b",
+
+    "tool_stdout": "#585260",
+    "tool_stderr": "#734f2b"
+  },
+  "syntax": {
+    "keyword": "#955ae7",
+    "string": "#2a9292",
+    "number": "#aa573c",
+    "constant": "#aa573c",
+    "comment": { "fg": "#7e7887", "italic": true },
+    "function": "#576ddb",
+    "variable": "#be4678",
+    "operator": "#585260",
+    "type": "#a06e3b",
+    "punctuation": "#585260"
+  }
+}

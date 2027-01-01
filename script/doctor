@@ -47,6 +47,9 @@ bash "$REPO_ROOT/script/herdr-sync" --check || STATUS=1
 for theme in "$REPO_ROOT"/.claude/themes/*.json; do
   check_link "$theme" "$HOME/.claude/themes/$(basename "$theme")"
 done
+for theme in "$REPO_ROOT"/.fx/themes/*.json; do
+  check_link "$theme" "$HOME/.fx/themes/$(basename "$theme")"
+done
 check_link "$REPO_ROOT/.config/karabiner/karabiner.json" "$HOME/.config/karabiner/karabiner.json"
 check_link "$REPO_ROOT/.config/karabiner/assets/complex_modifications" "$HOME/.config/karabiner/assets/complex_modifications"
 check_link "$REPO_ROOT/.config/zed/settings.json" "$HOME/.config/zed/settings.json"

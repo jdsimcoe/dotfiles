@@ -1,0 +1,31 @@
+# Atelier Cave Light — Bram de Haan's violet "cool-warm" Atelier palette
+# (atelierbram.github.io/syntax-highlighting/atelier-schemes/cave), light.
+# Normal slots 1-6 are the official base08/0B/0A/0D/0E/0C accents; bright slots
+# 9-14 are the same hues 12% darker (about 6:1 on the background), so text in
+# bright colors (Claude Code's inline code is ANSI 12) stays readable. Grays:
+# 0 base01, 7 base02 (secondary), 8 base04 (quiet), 15 base00; text is base01
+# on base07, the cursor base0A. Selection is base0E at 22% over the background. Neovim's
+# atelier-cave colorscheme uses the same values.
+background = #efecf4
+foreground = #26232a
+cursor-color = #a06e3b
+cursor-text = #efecf4
+selection-background = #dbccf1
+selection-foreground = #19171c
+
+palette = 0=#26232a
+palette = 1=#be4678
+palette = 2=#2a9292
+palette = 3=#a06e3b
+palette = 4=#576ddb
+palette = 5=#955ae7
+palette = 6=#398bc6
+palette = 7=#585260
+palette = 8=#7e7887
+palette = 9=#93345b
+palette = 10=#1d6363
+palette = 11=#734f2b
+palette = 12=#2b45ca
+palette = 13=#7224e0
+palette = 14=#2c6a96
+palette = 15=#19171c

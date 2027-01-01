@@ -24,17 +24,17 @@ dotfiles main ▲            just pulled/pushed/fetched and in sync (green, one 
 dotfiles main MERGING = ▲  merge with conflicts
 ```
 
-`.config/starship.toml` uses Unicode glyphs (`▲ ▼ ⇡ ⇣ ⇕ ✘ »`; the read-only lock and tag symbols are Nerd Font glyphs) and only named ANSI colors, so every color comes from the terminal theme and switches with it (e.g. `vercel-dark` / `vercel-light`). The `▲` is bold in the terminal foreground (white on Vercel Dark) after a successful command and `bold red` after a failed one, as in Vercel's official [terminal setup](https://vercel.com/geist/terminal) but without its green success color (bold is not brightened). Hex values below are the Vercel Dark / Vercel Light palette entries:
+`.config/starship.toml` uses Unicode glyphs (`▲ ▼ ⇡ ⇣ ⇕ ✘ »`; the read-only lock and tag symbols are Nerd Font glyphs) and only named ANSI colors, so every color comes from the terminal theme and switches with it (Atelier Cave Dark / Light, the default, or `vercel-dark` / `vercel-light`). The `▲` is bold in the terminal foreground (white on Vercel Dark) after a successful command and `bold red` after a failed one, as in Vercel's official [terminal setup](https://vercel.com/geist/terminal) but without its green success color (bold is not brightened). Hex values below are the Atelier Cave and Vercel palette entries:
 
-| Role | Color | Vercel Dark / Light |
-| --- | --- | --- |
-| `▲` marker, success | `bold` terminal foreground | `#EDEDED` / `#24292F` |
-| `▲` marker, right after a successful `git pull` / `push` / `fetch` (or `gcp`) leaves `HEAD` at its upstream; one prompt only, set by `.zshrc` | `bold green` (2) | `#63C174` / `#18703A` |
-| `▲` marker and exit code, failure | `bold red` / `red` (1) | `#E5484D` / `#CF2F36` |
-| `▼` vi command mode | terminal foreground | `#EDEDED` / `#24292F` |
-| Branch / commit, read-only lock | `white` (7) | `#A0A0A0` / `#4F5359` |
-| Directory (bold) | `bold purple` (5) | `#BF7AF0` / `#7E3AB8` |
-| Dirty / in-progress | `yellow` (3) | `#F1A10D` / `#8A5300` |
+| Role | Color | Atelier Cave Dark / Light | Vercel Dark / Light |
+| --- | --- | --- | --- |
+| `▲` marker, success | `bold` terminal foreground | `#E2DFE7` / `#26232A` | `#EDEDED` / `#24292F` |
+| `▲` marker, right after a successful `git pull` / `push` / `fetch` (or `gcp`) leaves `HEAD` at its upstream; one prompt only, set by `.zshrc` | `bold green` (2) | `#2A9292` / `#2A9292` | `#63C174` / `#18703A` |
+| `▲` marker and exit code, failure | `bold red` / `red` (1) | `#BE4678` / `#BE4678` | `#E5484D` / `#CF2F36` |
+| `▼` vi command mode | terminal foreground | `#E2DFE7` / `#26232A` | `#EDEDED` / `#24292F` |
+| Branch / commit, read-only lock | `white` (7) | `#8B8792` / `#585260` | `#A0A0A0` / `#4F5359` |
+| Directory (bold) | `bold purple` (5) | `#955AE7` / `#955AE7` | `#BF7AF0` / `#7E3AB8` |
+| Dirty / in-progress | `yellow` (3) | `#A06E3B` / `#A06E3B` | `#F1A10D` / `#8A5300` |
 
 In `Geist Dark`, ANSI 7 is `#EDEDED`, so the branch is as bright as regular text there.
 
@@ -76,6 +76,23 @@ Validate that your managed files are still symlinked back to the repo:
 
 #### Ghostty terminal
 
+**Atelier Cave (default).** Ghostty uses
+`theme = dark:Atelier Cave Dark.ghostty,light:Atelier Cave Light.ghostty`, so it
+follows the macOS appearance. These are Bram de Haan's violet
+[Atelier Cave](https://atelierbram.github.io/syntax-highlighting/atelier-schemes/cave/)
+colors. ANSI 1–6 are the official accents (base08 red `#be4678`, base0B teal
+`#2a9292`, base0A yellow `#a06e3b`, base0D blue `#576ddb`, base0E violet
+`#955ae7`, base0C cyan `#398bc6`), and ANSI 9–14 are the same hues 12% lighter
+(dark) or darker (light). That way Claude Code's ANSI 12 inline code stays readable.
+Dark text is base06 `#e2dfe7` on base00 `#19171c`, ANSI 7 base05 and ANSI 8
+base03. Light text is base01 `#26232a` on base07 `#efecf4`, ANSI 7 base02 and
+ANSI 8 base04. The cursor is yellow (base0A), and selection is violet at 30% (dark) or
+22% (light) over the background. `.macos` imports both files into Rex as
+"Atelier Cave Dark" and "Atelier Cave Light", and sets Rex to follow the system
+appearance. Herdr (`.config/herdr-app/themes/atelier-cave-*.json`), Claude Code
+(`.claude/themes/atelier-cave-*.json`) and Neovim (`:colorscheme atelier-cave`)
+use the same values. The Vercel themes below are still in `themes/`.
+
 The Ghostty config is symlinked to `~/Library/Application Support/com.mitchellh.ghostty/config`
 and custom color themes (Geist Dark, Atom Zed Dark, Atelier Forest Dark/Light,
 Vercel's official `vercel-dark.ghostty` / `vercel-light.ghostty`) to
@@ -112,7 +129,7 @@ to copy them into the repo; setup copies them back (`--restore`) and doctor
 reports drift (`--check`). Herdr's generated `gpui-kit.d.ts`/`jsconfig.json`
 and hidden caches stay out. Add a new mod to `MODS` in the script.
 
-Ghostty uses `theme = dark:Vercel Dark.ghostty,light:Vercel Dark.ghostty`: Vercel's
+Before Atelier Cave, Ghostty used `theme = dark:Vercel Dark.ghostty,light:Vercel Dark.ghostty`: Vercel's
 official dark theme (with the saturated bright blue) in both appearances, written as a pair so the light override is
 visible (set `light:Vercel Light.ghostty` to follow the macOS appearance; `Geist Dark`, the earlier
 Geist-inspired theme, is still in `themes/`). The font is
@@ -133,6 +150,21 @@ Reload with Cmd+Shift+, (`reload_config`). Colors update in open windows; font
 settings may only apply to new windows/tabs, so open one (or restart Ghostty)
 to check weights.
 
+#### ANSI colors in terminal apps
+
+These apps use the terminal's own colors, so changing the Rex or Ghostty
+theme recolors them. fx is the exception: its themes take only hex, so it uses the
+Merino pair below, which has to change by hand with the terminal theme. The Atelier Cave and Vercel themes below are fixed
+palettes you can still select.
+
+| App | Setting |
+| --- | --- |
+| Claude Code | `custom:ansi-dark` (`.claude/themes/ansi-dark.json`, on `dark-ansi`); in a light terminal choose the built-in `light-ansi` |
+| OpenCode | theme `system` (`~/.config/opencode/cli.json`), derived from the terminal's palette |
+| Codex | theme `ansi` |
+| Neovim | `:colorscheme ansi` (`lua/ansi.lua`), the default |
+| Starship | named ANSI colors |
+
 #### Claude Code theme
 
 `.claude/themes/vercel-dark.json` is linked into `~/.claude/themes/`. It builds
@@ -148,7 +180,15 @@ These use fixed colors because ANSI 8 is Geist's light `#8f8f8f`.
 that palette ANSI 7 and 15 are dark grays, so its backgrounds are fixed Geist
 light grays (`#ebebeb`, `#f2f2f2`) and selection is `#dce3ec`.
 
-Use `/theme` in Claude Code to select `vercel-dark`, `vercel-light`, or
+`.claude/themes/atelier-cave-dark.json` / `atelier-cave-light.json` build on
+`dark-ansi` / `light-ansi`, whose bright slots are readable in the Atelier Cave
+Ghostty themes. Claude's mark uses Atelier orange (base09 `#aa573c`), and the
+message, sidebar and selection backgrounds use Cave grays.
+
+`.claude/themes/ansi-dark.json` has no hex values. `custom:ansi-dark` is the
+current choice in `~/.claude/settings.json`.
+
+Use `/theme` in Claude Code to select `ansi-dark`, `atelier-cave-dark`, `atelier-cave-light`, `vercel-dark`, `vercel-light`, or
 **Auto (match terminal)**. The choice is saved; `.zshrc` does not override it.
 Auto follows the terminal's reported appearance using Claude's built-in dark
 and light themes, rather than switching between the custom Vercel themes.
@@ -159,12 +199,44 @@ For custom Vercel colors, select the matching theme manually with `/theme`.
 For a single launch, use `claude --settings '{"theme":"custom:vercel-light"}'`
 (or `custom:vercel-dark`, or `auto`).
 
+#### fx theme
+
+`.fx/themes/merino-dark.json` / `merino-light.json` are the current choice
+(`fx theme set merino-dark`). They use the hex values of Rex's Merino Dark and
+Merino Light, with purple for running work, and leave the background and text
+color to the terminal. fx switches files when the terminal changes mode.
+
+`.fx/themes/atelier-cave-dark.json` / `atelier-cave-light.json` are linked into
+`~/.fx/themes/`; select one with `fx theme set atelier-cave-dark`. fx switches
+to the light file when the terminal turns light. Each file sets the Cave background and text
+color (OSC 11 / OSC 10), so fx looks the same in any terminal. Like Ghostty and
+Neovim, violet is the one accent, kept to the activity marker and the prompt
+rail. Inline code is teal (Neovim's raw markup color), links are blue, warnings
+ochre, headings and list markers stay neutral, and code uses the base16 roles of
+the Neovim theme. Text slots
+use the brighter (dark) or deeper (light) ANSI 9–14 variants so they read at
+small sizes. Check either file with `fx theme check atelier-cave-dark`.
+
 #### Neovim
 
 `.config/nvim` is LazyVim, symlinked to `~/.config/nvim`. Plugin commits are
 pinned in `lazy-lock.json`; update with `:Lazy sync`.
 
-**Theme.** `:colorscheme vercel` (the default) is Vercel Dark or Vercel Light,
+**Theme.** `:colorscheme ansi` (the default) turns `termguicolors` off and uses
+the terminal's 16 colors. Selections are reversed instead of filled, because no
+slot is a subtle surface in both dark and light themes. GUIs such as neorex have
+no terminal palette, so they load `atelier-cave`.
+
+`:colorscheme atelier-cave` is Atelier Cave Dark or
+Atelier Cave Light, following `'background'`, with the same 16 ANSI colors,
+background, foreground and selection as the Ghostty / Rex themes. It reuses the
+`vercel` highlights (UI roles and plugins) with the Cave palette and base16's
+syntax roles: keywords violet, strings teal, functions blue, types yellow,
+numbers and constants orange, properties and tags red, escapes cyan, `self` /
+`this` magenta. `atelier-cave-dark` / `atelier-cave-light` pin one variant. The code
+lives in `lua/atelier_cave.lua` and `colors/atelier-cave*.lua`.
+
+`:colorscheme vercel` is Vercel Dark or Vercel Light,
 following `'background'`. Its 16 ANSI colors, background, foreground and
 selection are the official [Geist terminal themes](https://vercel.com/geist/terminal),
 the same values as `vercel-dark.ghostty` / `vercel-light.ghostty` and Rex's

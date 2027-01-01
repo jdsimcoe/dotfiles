@@ -1,0 +1,12 @@
+{
+  "name": "ansi-dark",
+  "base": "dark-ansi",
+  "overrides": {
+    "userMessageBackground": "ansi:black",
+    "userMessageBackgroundHover": "ansi:black",
+    "composerSidebarBackground": "ansi:black",
+    "bashMessageBackgroundColor": "ansi:black",
+    "memoryBackgroundColor": "ansi:black",
+    "selectionBg": "ansi:blackBright"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "atelier-cave-light",
+  "base": "light-ansi",
+  "overrides": {
+    "claude": "#aa573c",
+    "clawd_body": "#aa573c",
+    "briefLabelClaude": "#aa573c",
+
+    "inverseText": "#efecf4",
+    "userMessageBackground": "#e2dfe7",
+    "userMessageBackgroundHover": "#d9d6de",
+    "composerSidebarBackground": "#e2dfe7",
+    "bashMessageBackgroundColor": "#e2dfe7",
+    "memoryBackgroundColor": "#e2dfe7",
+    "selectionBg": "#dbccf1"
+  }
+}

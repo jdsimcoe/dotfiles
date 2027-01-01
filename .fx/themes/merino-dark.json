@@ -1,0 +1,84 @@
+{
+  "$schema": "https://fx.sh/schemas/theme.json",
+  "name": "Merino Dark",
+  "type": "dark",
+  "colors": {
+    "link": "#58a6ff",
+    "inline_code": "#39c5cf",
+    "heading": {
+      "fg": "#e6edf3",
+      "bold": true
+    },
+    "quote": "#6e7681",
+    "list_marker": "#6e7681",
+    "rule": "#6e7681",
+    "task_completed": "#3fb950",
+    "dim": "#b1bac4",
+    "hint": "#6e7681",
+    "statusline": "#6e7681",
+    "divider": "#6e7681",
+    "tag": {
+      "fg": "#e6edf3",
+      "bold": true
+    },
+    "subtitle": {
+      "fg": "#e6edf3",
+      "bold": true
+    },
+    "selected_completion": {
+      "fg": "#e6edf3",
+      "bold": true
+    },
+    "approval_button_inactive": {
+      "fg": "#e6edf3",
+      "bg": "#1c2f45"
+    },
+    "system_notice_label": {
+      "fg": "#e6edf3",
+      "bold": true
+    },
+    "system_notice_text": "#b1bac4",
+    "warning": "#d29922",
+    "green": "#3fb950",
+    "red": "#ff7b72",
+    "diff_added": "#3fb950",
+    "diff_removed": "#ff7b72",
+    "diff_added_word": {
+      "fg": "#3fb950",
+      "bg": "#142a20"
+    },
+    "diff_removed_word": {
+      "fg": "#ff7b72",
+      "bg": "#312125"
+    },
+    "diff_added_marker": "#3fb950",
+    "diff_removed_marker": "#ff7b72",
+    "permission_auto": "#6e7681",
+    "accent": "#bc8cff",
+    "user_card_marker": "#bc8cff",
+    "user_card_accent": "#bc8cff",
+    "agent_1": "#58a6ff",
+    "agent_2": "#bc8cff",
+    "agent_3": "#39c5cf",
+    "agent_4": "#d29922",
+    "agent_5": "#3fb950",
+    "agent_6": "#ff7b72",
+    "tool_stdout": "#b1bac4",
+    "tool_stderr": "#d29922"
+  },
+  "syntax": {
+    "keyword": "#bc8cff",
+    "string": "#3fb950",
+    "number": "#d29922",
+    "constant": "#d29922",
+    "comment": {
+      "fg": "#6e7681",
+      "italic": true
+    },
+    "function": "#58a6ff",
+    "variable": "#ff7b72",
+    "operator": "#b1bac4",
+    "type": "#39c5cf",
+    "punctuation": "#b1bac4"
+  }
+}

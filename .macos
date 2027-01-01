@@ -314,7 +314,12 @@ sleep 1
 # footer) doesn't sit on the window edge
 defaults write com.superlogical.rex Workspace.terminalPaddingY -float 14
 
-# Import the Vercel Dark and Vercel Light Ghostty themes into Rex. Rex names
+# Draw bold text in the theme's normal ANSI colors, like Ghostty
+# (bold-is-bright = false), so the prompt's bold purple directory is the same
+# violet as everything else instead of the bright ANSI 13
+defaults write com.superlogical.rex Workspace.terminalBoldBrightColors -string off
+
+# Import the Atelier Cave Dark and Atelier Cave Light Ghostty themes into Rex. Rex names
 # each after its file, detects light or dark, and selects it for that
 # appearance. A theme already imported from its file is skipped. Needs Rex
 # running with Remote Control on (Settings > Rex Server).
@@ -326,7 +331,7 @@ themes = json.loads(plistlib.loads(sys.stdin.buffer.read()).get("Workspace.custo
 sys.exit(not any(t.get("source", {}).get("ghosttyFile", {}).get("fileName") == sys.argv[1] for t in themes))
 ' "$1"
 }
-for rex_theme in "$HOME/.config/ghostty/themes/Vercel Dark.ghostty" "$HOME/.config/ghostty/themes/Vercel Light.ghostty"; do
+for rex_theme in "$HOME/.config/ghostty/themes/Atelier Cave Dark.ghostty" "$HOME/.config/ghostty/themes/Atelier Cave Light.ghostty"; do
 	[[ -x "$rex_cli" && -f "$rex_theme" ]] || continue
 	rex_has_theme "$(basename "$rex_theme")" && continue
 	rex_app="$("$rex_cli" client ls --json 2>/dev/null | python3 -c '
@@ -338,6 +343,9 @@ print(next((c["info"]["label"] for c in json.load(sys.stdin)["clients"] if c.get
 		echo "     (or use Import Theme File in its command palette)."
 	fi
 done
+
+# Follow the macOS appearance, so Rex switches between those two themes
+defaults write com.superlogical.rex Workspace.appearance -string system
 
 ###############################################################################
 # Kill affected applications                                                 #

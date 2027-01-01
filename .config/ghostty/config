@@ -1,6 +1,6 @@
 # Ghostty
 auto-update-channel = stable
-theme = dark:Vercel Dark.ghostty,light:Vercel Dark.ghostty
+theme = Atelier Cave Dark.ghostty
 window-colorspace = display-p3
 
 # Font
@@ -10,6 +10,7 @@ font-size = 17
 
 # Window
 macos-titlebar-style = tabs
+window-title-font-family = "Berkeley Mono"
 window-save-state = always
 window-step-resize = false
 
