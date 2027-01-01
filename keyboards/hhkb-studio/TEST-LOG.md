@@ -29,6 +29,12 @@
 - Power saving, wake on key press, sleep timeout: defaults verified in DIA, power saving on, wake on key press on, sleep 30 min
 - Paired to Mac: paired 2026-12-31, typing, stick, buttons, pads, and Delete all work over Bluetooth; initial DIA pairing attempt flashed red but did not appear in macOS or iPhone lists, then pairing succeeded after retry/power-cycle sequence (Profile 1; exact step that made it appear to confirm)
 
+## Pending setup
+
+- Assign Bluetooth keycodes (BLE Pair, BT/USB) and other Fn-layer customizations in DIA; Jonathan wants to do Fn key work later (2026-12-31).
+- Export keymap from DIA Save & Load into the trial folder.
+- Second copy of backup folder outside the worktree.
+
 ## Reconnect events
 
 Record failures honestly. Needing a macOS Bluetooth toggle or a
