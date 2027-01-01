@@ -32,8 +32,8 @@
 ## Pending setup
 
 - Assign Bluetooth keycodes (BLE Pair, BT/USB) and other Fn-layer customizations in DIA; Jonathan wants to do Fn key work later (2026-12-31). He previously had custom mouse-button mappings for volume and track changes and wants those restored; His stock setup: pointing stick/mouse and gesture pads disabled, buttons remapped; base layer volume up/down with mute on the middle button, Fn layer media previous/play-pause/next (left-to-right assignment to confirm at remap time).
-- Export keymap from DIA Save & Load into the trial folder.
-- Second copy of backup folder outside the worktree.
+- Keymap exported to keymap-white-2027-01-01.json and committed with DMK firmware and board backup (98a8031); PFU container remains gitignored.
+- Backup committed to the trial branch (98a8031), which serves as the second copy.
 
 ## Reconnect events
 
@@ -42,7 +42,7 @@ keyboard power-cycle counts as a failure; note it, then recover.
 
 | Date/time | Scenario | Result | Time to first keystroke | Intervention needed |
 | --- | --- | --- | --- | --- |
-| | leave and return | | | |
+| 2027-01-01 | stepped up to login (Mac wake/return) | instantly awake, connection feels way faster than stock; Jonathan concerned it may not be sleeping properly | instant | none |
 | | overnight sleep | | | |
 | | idle over 30 min on battery | | | |
 | | Mac sleep/wake at desk | | | |
