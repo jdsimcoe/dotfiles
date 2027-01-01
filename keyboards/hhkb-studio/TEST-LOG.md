@@ -25,7 +25,7 @@
 - Date: 2026-12-31 16:24 PST
 - DMK version and image: 2026.12.30 regular ANSI, dmk-hhkb-studio-ansi.main.bin, 55806 bytes, CRC 0xd1b0b937, flash complete
 - DIP before first DMK boot: DIP 1 Down, DIP 5 Up, DIP 6 Down
-- USB checks (typing / Fn / stick / buttons / pads / DIA):
+- USB checks: typing, stick, buttons, and pads all work (2026-12-31); macOS Keyboard Setup Assistant identified DMK device as ANSI
 - Power saving, wake on key press, sleep timeout:
 - Paired to Mac (old pairing forgotten first?):
 
