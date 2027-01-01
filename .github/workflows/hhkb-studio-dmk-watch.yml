@@ -1,0 +1,51 @@
+name: HHKB Studio DMK watch
+
+# Watches aroum/dmk for a release newer than the version pinned for the
+# HHKB Studio trial in keyboards/hhkb-studio/. Opens one issue per new
+# release; it never updates firmware or the pinned hashes by itself.
+
+on:
+  schedule:
+    - cron: "0 17 * * 1" # Mondays 17:00 UTC
+  workflow_dispatch:
+
+permissions:
+  issues: write
+  contents: read
+
+env:
+  PINNED_DMK: "2026.12.30"
+  UPSTREAM: aroum/dmk
+
+jobs:
+  check-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Compare latest DMK release with pinned trial version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          latest="$(gh api "repos/${UPSTREAM}/releases/latest" --jq .tag_name)"
+          url="$(gh api "repos/${UPSTREAM}/releases/latest" --jq .html_url)"
+          echo "Pinned: ${PINNED_DMK}"
+          echo "Latest: ${latest} (${url})"
+          if [ "${latest}" = "${PINNED_DMK}" ]; then
+            echo "No new DMK release."
+            exit 0
+          fi
+          title="DMK ${latest} released (HHKB Studio trial pinned to ${PINNED_DMK})"
+          existing="$(gh issue list --repo "${GITHUB_REPOSITORY}" --state open --search "in:title DMK ${latest} released" --json number --jq 'length')"
+          if [ "${existing}" != "0" ]; then
+            echo "Open issue already exists for ${latest}."
+            exit 0
+          fi
+          gh issue create --repo "${GITHUB_REPOSITORY}" \
+            --title "${title}" \
+            --body "A new DMK release is available: ${url}
+
+          The HHKB Studio trial in \`keyboards/hhkb-studio/\` is pinned to ${PINNED_DMK}. Before updating:
+
+          1. Read the release notes for HHKB Studio, Bluetooth, sleep/wake, and pointing-stick changes.
+          2. Do not change firmware mid-trial unless a fix is material to the reconnect test; note the change in \`TEST-LOG.md\` if you do.
+          3. To adopt it, update \`fetch-firmware.sh\` and \`SHA256SUMS\`, re-run the fetch, back up the board again, then flash."
