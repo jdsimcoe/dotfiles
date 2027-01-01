@@ -142,3 +142,12 @@ dotfiles issue per new release. It never updates firmware or hashes by
 itself; adopting a release is a deliberate step (read notes, update the
 fetch script and `SHA256SUMS`, back up again, then flash), and changing
 firmware mid-trial gets noted in `TEST-LOG.md`.
+
+## Bluetooth log monitoring
+
+`monitor-bluetooth.sh` streams macOS Bluetooth log events (and snapshots
+sleep/wake history on exit) to `~/Library/Logs/hhkb-studio-dmk.log`.
+Run it in a terminal during leave-and-return or wake tests, or pass a
+duration in seconds. Correlate its timestamps with `TEST-LOG.md` events;
+a clean DMK reconnect should show a connect without repeated retries or
+disconnect/reconnect churn.
