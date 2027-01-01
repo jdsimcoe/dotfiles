@@ -25,7 +25,7 @@
 - Date: 2026-12-31 16:24 PST
 - DMK version and image: 2026.12.30 regular ANSI, dmk-hhkb-studio-ansi.main.bin, 55806 bytes, CRC 0xd1b0b937, flash complete
 - DIP before first DMK boot: DIP 1 Down, DIP 5 Up, DIP 6 Down
-- USB checks: typing, stick, buttons, and pads all work (2026-12-31); macOS Keyboard Setup Assistant identified DMK device as ANSI
+- USB checks: typing, stick, buttons, and gesture-pad scrolling all work (2026-12-31); gesture-pad direction keys as remappable synthetic keys not yet verified; macOS Keyboard Setup Assistant identified DMK device as ANSI
 - Power saving, wake on key press, sleep timeout: defaults verified in DIA, power saving on, wake on key press on, sleep 30 min
 - Paired to Mac: paired 2026-12-31, typing, stick, buttons, pads, and Delete all work over Bluetooth; initial DIA pairing attempt flashed red but did not appear in macOS or iPhone lists, then pairing succeeded after retry/power-cycle sequence (Profile 1; exact step that made it appear to confirm)
 
