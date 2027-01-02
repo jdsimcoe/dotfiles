@@ -12,7 +12,7 @@ if [[ -n "${HOMEBREW_PREFIX:-}" ]]; then
   export LIBRARY_PATH="$HOMEBREW_PREFIX/lib"
 fi
 
-export PATH="$HOME/.local/bin:$PATH"
+export PATH="$HOME/.blood/bin:$HOME/.local/bin:$PATH"
 export TERM="xterm-256color"
 
 ulimit -n 10000

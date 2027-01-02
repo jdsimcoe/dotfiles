@@ -55,6 +55,26 @@ check_link "$REPO_ROOT/.config/karabiner/assets/complex_modifications" "$HOME/.c
 check_link "$REPO_ROOT/.config/zed/settings.json" "$HOME/.config/zed/settings.json"
 check_link "$REPO_ROOT/.config/zed/themes" "$HOME/.config/zed/themes"
 
+case "$(uname -sm)" in
+  "Darwin arm64"|"Linux x86_64"|"Linux aarch64")
+    if [[ -x "$HOME/.blood/bin/blood" ]]; then
+      printf 'ok    %s (%s)\n' "$HOME/.blood/bin/blood" "$("$HOME/.blood/bin/blood" --version 2>/dev/null | head -n 1)"
+    else
+      printf 'miss  %s (run script/setup)\n' "$HOME/.blood/bin/blood"
+      STATUS=1
+    fi
+    ;;
+esac
+
+if [[ -f "$HOME/.blood/default/share/skill/SKILL.md" ]]; then
+  check_link "$HOME/.blood/default/share/skill" "$HOME/.agents/skills/blood"
+  for harness_dir in "$HOME/.fx" "$HOME/.claude" "$HOME/.codex" "$HOME/.config/opencode"; do
+    if [[ -d "$harness_dir" ]]; then
+      check_link "$HOME/.agents/skills/blood" "$harness_dir/skills/blood"
+    fi
+  done
+fi
+
 for font in "$REPO_ROOT"/fonts/pragma/*.ttf; do
   target="$HOME/Library/Fonts/$(basename "$font")"
   if [[ -f "$target" ]] && cmp -s "$font" "$target"; then

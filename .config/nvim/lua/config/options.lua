@@ -8,6 +8,11 @@ vim.opt.fillchars:append({ vert = " ", horiz = " ", vertleft = " ", vertright = 
 -- vtsls. vercel/front ships TypeScript 7; lspconfig picks node_modules/.bin/tsc.
 vim.g.lazyvim_ts_lsp = "tsc"
 
+-- Blood language server (`blood lsp`, configured in lsp/blood.lua).
+if vim.fn.executable("blood") == 1 then
+  vim.lsp.enable("blood")
+end
+
 -- In a terminal, Neovim asks Ghostty / Rex for its background and sets
 -- 'background', and the ansi colorscheme uses the terminal's own colors. Embedded
 -- UIs like neorex have no terminal palette, so use atelier-cave there and

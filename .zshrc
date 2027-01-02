@@ -468,6 +468,9 @@ export PATH="$HOME/.actual/bin:$PATH"
 # User-local tools
 export PATH="$HOME/.local/bin:$PATH"
 
+# Blood toolchain
+export PATH="$HOME/.blood/bin:$PATH"
+
 # >>> grok installer >>>
 export PATH="$HOME/.grok/bin:$PATH"
 fpath=(~/.grok/completions/zsh $fpath)

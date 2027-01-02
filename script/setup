@@ -174,6 +174,30 @@ link_path "$REPO_ROOT/.config/karabiner/assets/complex_modifications" "$HOME/.co
 link_path "$REPO_ROOT/.config/zed/settings.json" "$HOME/.config/zed/settings.json"
 link_path "$REPO_ROOT/.config/zed/themes" "$HOME/.config/zed/themes"
 
+# Blood toolchain and bundled agent skill (macOS arm64, Linux x86_64/arm64)
+case "$(uname -sm)" in
+  "Darwin arm64"|"Linux x86_64"|"Linux aarch64")
+    if [[ -x "$HOME/.blood/bin/blood" ]]; then
+      log "skip  $HOME/.blood/bin/blood (already installed)"
+    else
+      log "run   install Blood toolchain"
+      curl -fsSL https://blood-lang.org/install.sh | sh || log "warn  Blood install failed, skipping"
+    fi
+    ;;
+  *)
+    log "skip  Blood toolchain (no prebuilt binary for $(uname -sm))"
+    ;;
+esac
+
+if [[ -f "$HOME/.blood/default/share/skill/SKILL.md" ]]; then
+  link_path "$HOME/.blood/default/share/skill" "$HOME/.agents/skills/blood"
+  for harness_dir in "$HOME/.fx" "$HOME/.claude" "$HOME/.codex" "$HOME/.config/opencode"; do
+    if [[ -d "$harness_dir" ]]; then
+      link_path "$HOME/.agents/skills/blood" "$harness_dir/skills/blood"
+    fi
+  done
+fi
+
 # Git defaults
 set_git_config "push.autoSetupRemote" "true"
 set_git_config "user.email" "275617+jdsimcoe@users.noreply.github.com"
